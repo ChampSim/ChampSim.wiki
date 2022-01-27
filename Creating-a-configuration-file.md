@@ -8,7 +8,12 @@ In fact, the configuration file is entirely optional. Not specifying any file wi
 
 # Your first configuration file
 
-Let's change the branch predictor that ChampSim uses.
+All ChampSim configuration files are JSON files. We can start with the most trivial of configuration files.
+
+    {
+    }
+
+This would specify a default configuration. But, this is not frequently useful. Let's change the branch predictor that ChampSim uses.
 
     { 
         "branch_predictor": "perceptron" 
