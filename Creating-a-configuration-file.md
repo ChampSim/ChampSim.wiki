@@ -1,0 +1,127 @@
+The configuration file is a central fixture of the ChampSim build system. An example configuration file (champsim_config.json) is given in the root of the repository, but it is large and unwieldy. Your configuration file will likely be much smaller. This page will walk you through many of the features of the ChampSim configuration system.
+
+The configuration file is given as an input to the configuration script as below:
+
+    ./config.sh my_config.json
+
+In fact, the configuration file is entirely optional. Not specifying any file will configure ChampSim with a default configuration.
+
+# Your first configuration file
+
+Let's change the branch predictor that ChampSim uses.
+
+    { 
+        "branch_predictor": "perceptron" 
+    }
+
+This configuration file will configure ChampSim with a default configuration, but with a perceptron branch predictor instead. We can take this further. We can take this further and specify many things about our single-core system.
+
+    {
+        "branch_predictor": "perceptron",
+
+        "rob_size": 226, "lq_size": 90, "sq_size": 85,
+        "fetch_width": 6, "decode_width": 6, "lq_width": 2, "sq_width": 1,
+
+        "decode_latency": 3, "execute_latency": 2
+    }
+
+Each of these options will specify something about our core. Next, we'll specify some of our caches.
+
+# Cache Configuration
+
+We can begin by changing some features of our L1 data cache. We can specify its size based on the block size, the number of sets, and the number of ways. The following configuration file specifies a 64 KiB L1 data cache.
+
+    {
+        "block_size": 64,
+        "L1D": { "sets": 256, "ways": 4 }
+    }
+
+Note that 64 is the default block size, specified here for clarity. The default prefetcher is the do-nothing prefetcher, and the default replacement policy is LRU, but they can be specified, too. Legal values for the `prefetcher` and `replacement` keys are directory names under the `prefetcher/` and `replacement/` directories, respectively, or valid paths. The same is true for specifying branch predictors and BTBs in the cores.
+
+    {
+        "L1D": {
+            "sets": 256, "ways": 4,
+            "prefetcher": "next_line",
+            "replacement": "../../my/repl/path"
+        }
+    }
+
+Specifying a cache this way will create an identical L1D for each core in the configuration. So far, we've only handled the single-core case.
+
+# Multi-core configurations
+
+Multi-core simulations can be enabled by specifying the `num_cores` key.
+
+    { 
+        "num_cores": 2
+    }
+
+This will create two identical cores with default configurations. This can be combined with the other specifications that we have made so far to create identical cores.
+
+    {
+        "num_cores": 2,
+        "branch_predictor": "perceptron",
+
+        "rob_size": 190,
+
+        "L1D": {
+            "sets": 256, "ways": 4,
+            "prefetcher": "next_line",
+            "replacement": "drrip"
+        }
+    }
+
+# Heterogeneous systems
+
+ChampSim supports a variety of system configurations, including systems that are not homogeneous. For example, we could create two cores with different ROB sizes. Specify all cores in a list under the `ooo_cpu` key.
+
+    {
+        "num_cores": 2,
+        "ooo_cpu": [
+            { "rob_size": 120 },
+            { "rob_size": 240 }
+        ]
+    }
+
+Each object in the `ooo_cpu` list specifies one core, and takes all of the options that we have discussed so far.
+
+
+    {
+        "num_cores": 2,
+        "ooo_cpu": [
+            {
+                "branch_predictor": "bimodal",
+                "rob_size": 120, "lq_size": 90,
+                "L1D": { "prefetcher": "next_line" }
+            },
+            { 
+                "branch_predictor": "gshare",
+                "rob_size": 240, "lq_size" 70,
+                "L1D": { "prefetcher": "no" }
+            }
+        ]
+    }
+
+Each cache object can also be specified in a list under the `caches` key. These caches can then be referred to by their `name` key.
+
+    {
+        "num_cores": 2,
+        "L1D": "my_l1d",
+        "caches": [
+            { "name": "my_l1d", "replacement": "lru" }
+        ]
+    }
+
+Note that, because the `L1D` key was specified in the root object, both cores will use the same cache as their L1D. This would be different from the following, where the caches would be distinct.
+
+    {
+        "num_cores": 2,
+        "ooo_cpu": [
+            { "L1D": "cacheA" },
+            { "L1D": "cacheB" }
+        ],
+        "caches": [
+            { "name": "cacheA", "replacement": "lru" },
+            { "name": "cacheB", "replacement": "srrip" }
+        ]
+    }
