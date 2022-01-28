@@ -1,6 +1,6 @@
 ChampSim uses four kinds of modules:
 
-* Branch Direction Predictors
+* [Branch Direction Predictors](https://github.com/ChampSim/ChampSim/wiki/Branch-Predictors)
 * Branch Target Predictors
 * Memory Prefetchers
 * Cache Replacement Policies
