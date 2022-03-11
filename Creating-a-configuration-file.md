@@ -19,7 +19,7 @@ This would specify a default configuration. But, this is not frequently useful. 
         "branch_predictor": "perceptron" 
     }
 
-This configuration file will configure ChampSim with a default configuration, but with a perceptron branch predictor instead. We can take this further. We can take this further and specify many things about our single-core system.
+This configuration file will configure ChampSim with a default configuration, but with a perceptron branch predictor instead. We can take this further and specify many things about our single-core system.
 
     {
         "branch_predictor": "perceptron",
