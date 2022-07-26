@@ -107,17 +107,7 @@ Each object in the `ooo_cpu` list specifies one core, and takes all of the optio
         ]
     }
 
-Each cache object can also be specified in a list under the `caches` key. These caches can then be referred to by their `name` key.
-
-    {
-        "num_cores": 2,
-        "L1D": "my_l1d",
-        "caches": [
-            { "name": "my_l1d", "replacement": "lru" }
-        ]
-    }
-
-Note that, because the `L1D` key was specified in the root object, both cores will use the same cache as their L1D. This would be different from the following, where the caches would be distinct.
+Each cache object can also be specified in a list under the `caches` key. These caches can then be referred to by their `name` key. In the following configuration, each core has a distinct L1 cache.
 
     {
         "num_cores": 2,
@@ -128,5 +118,34 @@ Note that, because the `L1D` key was specified in the root object, both cores wi
         "caches": [
             { "name": "cacheA", "replacement": "lru" },
             { "name": "cacheB", "replacement": "srrip" }
+        ]
+    }
+
+The configuration script will make every attempt to assign defaults to objects, but it may not be able to do so for. In the following configuration, cores 0 and 1 are attached to `llcA`, and cores 2 and 3 are attached to `llcB`. The script is able to assign LLC-like defaults to each of the caches specified under `"caches"`:
+
+    {
+        "num_cores": 4,
+        "ooo_cpu": [
+            { "L2C": { "lower_level": "llcA"} },
+            { "L2C": { "lower_level": "llcB"} }
+        ],
+        "caches": [
+            { "name": "llcA" },
+            { "name": "llcB" }
+        ]
+    }
+
+However, in the following, the script will not be able to assign defaults to all caches, and you may need to specify additional parameters:
+
+    {
+        "num_cores": 8,
+        "ooo_cpu": [
+            { "L2C": { "lower_level": "llcA"} },
+            { "L2C": { "lower_level": "llcB"} }
+        ],
+        "caches": [
+            { "name": "llcA", "lower_level": "L4C" },
+            { "name": "llcB", "lower_level": "L4C" },
+            { "name": "L4C" }
         ]
     }
