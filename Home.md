@@ -10,11 +10,11 @@ The ultimate design philosophy of ChampSim is to provide an environment where an
 * Little architecture knowledge required: Users need only an entry-level comprehension of C++ to begin researching prefetching and replacement schemes.
 * Design configurability: The core model should be flexible enough to model a variety of commodity devices.
  
-## **What ChampSim is:**
+## **What ChampSim is**
 * A fast trace-based simulator that can get you started in computer architecture research quickly without a deeper understanding of microarchitecture.
 * A modular simulator, with multiple interchangeable pieces that can be configured at compile time. This leads to diverse simulation environments and enables you to simulate the system you need!
  
-## **What ChampSim is not:**
+## **What ChampSim is not**
 * ChampSim is not ideal for research related to OS and OS-interactions... without modifications. ChampSim is a trace-based simulator, meaning that a program was executed with an instrumentation tool, like PIN or Dynamorio, to create a file that represents the instructions executed by some processor. This means that ChampSim does not have any OS interfaces or full-system mode.
  
 * The traces ChampSim uses do not currently support specific instructions aside from memory load/store operations. A non-memory instruction is not fully simulated but given a flat latency and consumes resources from the front-end core model.
