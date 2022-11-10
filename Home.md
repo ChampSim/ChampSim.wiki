@@ -19,7 +19,7 @@ The ultimate design philosophy of ChampSim is to provide an environment where an
  
 * The traces ChampSim uses do not currently support specific instructions aside from memory load/store operations. A non-memory instruction is not fully simulated but given a flat latency and consumes resources from the front-end core model.
  
-* **Perfect **- ChampSim is an ongoing project and while we are working on improving the models in general, there are some pieces that are in active development. We encourage you to make us aware of something you think may make this simulator even better and even submit a pull request to help further development!
+* **Perfect**- ChampSim is an ongoing project and while we are working on improving the models in general, there are some pieces that are in active development. We encourage you to make us aware of something you think may make this simulator even better and even submit a pull request to help further development!
   
 ## **ChampSim Features**
 * Heterogeneous cores
@@ -27,11 +27,11 @@ The ultimate design philosophy of ChampSim is to provide an environment where an
 * Different levels and interconnectivity between cache levels
 * Aggressive decoupled frontend
 * Modular components including:
-** Branch predictor
-** Cache prefetchers
-** Cache replacement policy
-** Branch target buffers
-** Extendable DRAM model
+  * Branch predictor
+  * Cache prefetchers
+  * Cache replacement policy
+  * Branch target buffers
+  * Extendable DRAM model
  
 ## **FAQ**
 _Why use trace-based simulation?_
