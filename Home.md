@@ -1,27 +1,27 @@
-Welcome to the ChampSim wiki!
+# Welcome to the ChampSim wiki!
  
 ChampSim is an open-source trace based simulator maintained at Texas A&M University and through the support of the computer architecture community. ChampSim was originally developed to provide a platform for microarchitectural competitions (DPC3, DPC2, CRC2, IPC1, etc.) and has since been used for the development of multiple state-of-the-art cache replacement and prefetching policies.
  
 We encourage you to read below to see if ChampSim is right for your research, class, or project!
  
-**ChampSim's Goal**
+## **ChampSim's Goal**
 The ultimate design philosophy of ChampSim is to provide an environment where an architect can realistically begin performing significant research within a month, but the simulator works right out of the box for exploration and quickly prototyping cache management ideas! With this in mind, ChampSim development works towards maintaining an accurate Out of Order execution and cache memory model without the overhead of larger multi-layered architectural research platforms. There are ChampSim-ready traces available online (from CRC2, IPC1, DPC3, and CVP) to let you quickly get started. The ChampSim design philosophy is summed up in three main design principles:
 * Low startup time: The user should be able to perform new and meaningful memory system research in one month.
 * Little architecture knowledge required: Users need only an entry-level comprehension of C++ to begin researching prefetching and replacement schemes.
 * Design configurability: The core model should be flexible enough to model a variety of commodity devices.
  
-**What ChampSim is:**
-A fast trace-based simulator that can get you started in computer architecture research quickly without a deeper understanding of microarchitecture.
-A modular simulator, with multiple interchangeable pieces that can be configured at compile time. This leads to diverse simulation environments and enables you to simulate the system you need!
+## **What ChampSim is:**
+* A fast trace-based simulator that can get you started in computer architecture research quickly without a deeper understanding of microarchitecture.
+* A modular simulator, with multiple interchangeable pieces that can be configured at compile time. This leads to diverse simulation environments and enables you to simulate the system you need!
  
-**What ChampSim is not:**
+## **What ChampSim is not:**
 * ChampSim is not ideal for research related to OS and OS-interactions... without modifications. ChampSim is a trace-based simulator, meaning that a program was executed with an instrumentation tool, like PIN or Dynamorio, to create a file that represents the instructions executed by some processor. This means that ChampSim does not have any OS interfaces or full-system mode.
  
 * The traces ChampSim uses do not currently support specific instructions aside from memory load/store operations. A non-memory instruction is not fully simulated but given a flat latency and consumes resources from the front-end core model.
  
 * **Perfect **- ChampSim is an ongoing project and while we are working on improving the models in general, there are some pieces that are in active development. We encourage you to make us aware of something you think may make this simulator even better and even submit a pull request to help further development!
   
-**ChampSim Features**
+## **ChampSim Features**
 * Heterogeneous cores
 * Configurable cache hierarchy - Size, queues, associativity
 * Different levels and interconnectivity between cache levels
@@ -33,7 +33,7 @@ A modular simulator, with multiple interchangeable pieces that can be configured
 ** Branch target buffers
 ** Extendable DRAM model
  
-# **FAQ**
+## **FAQ**
 _Why use trace-based simulation?_
 Trace-based simulation is much faster than full system, allowing for students and researchers to quickly jump into architectural research, configuring the system and quickly reviewing simulation results.
 This allows for an easier collaboration with industry. The ChampSim traces contain no opcode-specific information making it impossible to reverse engineer the original program that the trace was generated from. Any sensitive information in the traces can be removed through randomization, fuzzing, or other changes to the file without disrupting the overall behavior of the application.
