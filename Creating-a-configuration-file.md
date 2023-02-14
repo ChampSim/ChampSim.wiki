@@ -101,7 +101,7 @@ Each object in the `ooo_cpu` list specifies one core, and takes all of the optio
             },
             { 
                 "branch_predictor": "gshare",
-                "rob_size": 240, "lq_size" 70,
+                "rob_size": 240, "lq_size": 70,
                 "L1D": { "prefetcher": "no" }
             }
         ]
