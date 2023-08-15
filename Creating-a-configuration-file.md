@@ -13,7 +13,7 @@ All ChampSim configuration files are JSON files. We can start with the most triv
     {
     }
 
-This would specify a default configuration. But, this is not frequently useful. Let's change the branch predictor that ChampSim uses.
+This would specify a default configuration. But, this is not frequently useful. Let's change the branch predictor that ChampSim uses. Legal values for the `branch_predictor` key are directory names under the `branch/` directory, or valid paths. The same is true for specifying BTBs in the core and both prefetchers and replacement policies in the cache.
 
     { 
         "branch_predictor": "perceptron" 
@@ -41,7 +41,7 @@ We can begin by changing some features of our L1 data cache. We can specify its 
         "L1D": { "sets": 256, "ways": 4 }
     }
 
-Note that 64 is the default block size, specified here for clarity. The default prefetcher is the do-nothing prefetcher, and the default replacement policy is LRU, but they can be specified, too. Legal values for the `prefetcher` and `replacement` keys are directory names under the `prefetcher/` and `replacement/` directories, respectively, or valid paths. The same is true for specifying branch predictors and BTBs in the cores.
+Note that 64 is the default block size, specified here for clarity. The default prefetcher is the do-nothing prefetcher, and the default replacement policy is LRU, but they can be specified, too.
 
     {
         "L1D": {
